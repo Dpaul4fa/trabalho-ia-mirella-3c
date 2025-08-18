@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missão IA - Questionário</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        purple: {
+                            light: '#d8b4fe',
+                            DEFAULT: '#a855f7',
+                            dark: '#7e22ce'
+                        },
+                        pink: {
+                            light: '#f9a8d4',
+                            DEFAULT: '#ec4899',
+                            dark: '#be185d'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .btn-selected {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(232, 121, 249, 0.5);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+    <header class="gradient-bg text-white py-6">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-pink-100">Missão IA</h1>
+                    <p class="text-purple-200">Teste seu conhecimento sobre Inteligência Artificial</p>
+                </div>
+                <div class="w-16 h-16 rounded-full bg-purple-700 flex items-center justify-center">
+                    <img src="data:image/jpeg;base64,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" alt="Ícone de robô feminino com detalhes rosa e roxo, olhos luminosos e traços futuristas" 
+                         class="w-10 h-10 object-contain">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 py-8">
+        <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden p-6 mb-6 fade-in border border-pink-100">
+            <div class="text-center mb-6">
+                <img src="https://i.imgur.com/p6TfXGj.jpg" alt="Background digital abstrato em tons de rosa e roxo com partículas luminosas e conexões neurais futuristas" 
+                     class="w-full h-auto rounded-lg mb-4 border-2 border-pink-200">
+                <h2 class="text-2xl font-bold text-purple-800 mb-2">Questionário sobre Inteligência Artificial</h2>
+                <p class="text-pink-600">Responda as perguntas abaixo para testar seu conhecimento sobre IA</p>
+            </div>
+
+            <div id="quiz-container" class="space-y-8">
+                <!-- Perguntas serão inseridas aqui pelo JavaScript -->
+            </div>
+
+            <div id="result-container" class="hidden mt-8 p-6 bg-gradient-to-r from-pink-50 to-purple-50 rounded-lg border border-pink-200">
+                <h3 class="text-xl font-semibold text-purple-700 mb-4">Seu Resultado:</h3>
+                <div id="result-content" class="space-y-4">
+                    <!-- Resultado será inserido aqui -->
+                </div>
+                <button id="restart-btn" class="mt-6 px-6 py-2 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-lg hover:opacity-90 transition font-medium">
+                    Refazer Questionário
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gradient-to-r from-purple-800 to-pink-700 text-pink-100 py-6">
+        <div class="container mx-auto px-4 text-center">
+            <p>© 2023 Missão IA - Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const questions = [
+                {
+                    id: 1,
+                    text: "Você acredita que a IA pode alcançar consciência similar à humana no futuro?",
+                    answered: false,
+                    answer: null
+                },
+                {
+                    id: 2,
+                    text: "A IA já está presente no seu dia a dia mais do que você imagina?",
+                    answered: false,
+                    answer: null
+                },
+                {
+                    id: 3,
+                    text: "Você se preocupa com a possibilidade de a IA substituir empregos?",
+                    answered: false,
+                    answer: null
+                },
+                {
+                    id: 4,
+                    text: "Acredita que a IA pode ajudar a resolver problemas globais como mudanças climáticas?",
+                    answered: false,
+                    answer: null
+                },
+                {
+                    id: 5,
+                    text: "Você já usou alguma ferramenta de IA como ChatGPT ou Midjourney?",
+                    answered: false,
+                    answer: null
+                }
+            ];
+
+            const quizContainer = document.getElementById('quiz-container');
+            const resultContainer = document.getElementById('result-container');
+            const resultContent = document.getElementById('result-content');
+            const restartBtn = document.getElementById('restart-btn');
+
+            // Renderizar perguntas
+            function renderQuestions() {
+                quizContainer.innerHTML = '';
+                questions.forEach((question, index) => {
+                    const questionElement = document.createElement('div');
+                    questionElement.className = 'p-6 border border-pink-100 rounded-lg bg-white';
+                    questionElement.innerHTML = `
+                        <h3 class="text-lg font-semibold text-purple-800 mb-4">${index + 1}. ${question.text}</h3>
+                        <div class="flex space-x-4">
+                            <button 
+                                data-question-id="${question.id}" 
+                                data-answer="yes" 
+                                class="yes-btn px-6 py-2 bg-pink-500 text-white rounded-lg hover:bg-pink-600 transition ${question.answer === 'yes' ? 'btn-selected' : ''}">
+                                Sim
+                            </button>
+                            <button 
+                                data-question-id="${question.id}" 
+                                data-answer="no" 
+                                class="no-btn px-6 py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition ${question.answer === 'no' ? 'btn-selected' : ''}">
+                                Não
+                            </button>
+                        </div>
+                    `;
+                    quizContainer.appendChild(questionElement);
+                });
+
+                // Adicionar botão de finalizar se todas as perguntas foram respondidas
+                const allAnswered = questions.every(q => q.answered);
+                if (allAnswered) {
+                    const finishBtn = document.createElement('button');
+                    finishBtn.className = 'mt-6 px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-lg hover:opacity-90 transition font-medium text-lg';
+                    finishBtn.textContent = 'Ver Resultado';
+                    finishBtn.addEventListener('click', showResults);
+                    quizContainer.appendChild(finishBtn);
+                }
+            }
+
+            // Manipulador de eventos para os botões Sim/Não
+            quizContainer.addEventListener('click', function(e) {
+                if (e.target.classList.contains('yes-btn') || e.target.classList.contains('no-btn')) {
+                    const questionId = parseInt(e.target.getAttribute('data-question-id'));
+                    const answer = e.target.getAttribute('data-answer');
+                    
+                    // Atualizar a questão correspondente
+                    const question = questions.find(q => q.id === questionId);
+                    if (question) {
+                        question.answered = true;
+                        question.answer = answer;
+                        
+                        // Remover seleção dos botões da mesma pergunta
+                        document.querySelectorAll(`[data-question-id="${questionId}"]`).forEach(btn => {
+                            btn.classList.remove('btn-selected');
+                        });
+                        
+                        // Adicionar seleção ao botão clicado
+                        e.target.classList.add('btn-selected');
+                        
+                        // Re-renderizar perguntas para atualizar visualização
+                        renderQuestions();
+                    }
+                }
+            });
+
+            // Mostrar resultados
+            function showResults() {
+                const yesAnswers = questions.filter(q => q.answer === 'yes').length;
+                const totalQuestions = questions.length;
+                const percentage = Math.round((yesAnswers / totalQuestions) * 100);
+                
+                let resultMessage = '';
+                if (percentage >= 80) {
+                    resultMessage = 'Você é um especialista em IA! ✨ Seu conhecimento é impressionante!';
+                } else if (percentage >= 50) {
+                    resultMessage = 'Você está no caminho certo! Continue explorando o mundo da IA 🌈';
+                } else {
+                    resultMessage = 'O universo da IA é fascinante! Que tal aprender mais sobre? 💡';
+                }
+                
+                resultContent.innerHTML = `
+                    <div class="text-center mb-6">
+                        <img src="https://i.imgur.com/QnYSlxJ.png" alt="Ilustração comemorativa em estilo cartoon mostrando um robô feliz segurando um troféu com detalhes em rosa e roxo" 
+                             class="w-48 h-48 mx-auto object-contain mb-4">
+                    </div>
+                    <p class="text-lg text-purple-700">Você respondeu <span class="font-bold text-pink-600">"Sim"</span> para ${yesAnswers} de ${totalQuestions} perguntas (${percentage}%).</p>
+                    <p class="text-lg text-purple-800 font-medium">${resultMessage}</p>
+                    
+                    <div class="mt-6 p-4 bg-white rounded-lg border border-pink-100">
+                        <h4 class="font-semibold text-pink-600 mb-2">Suas respostas:</h4>
+                        <ul class="space-y-2">
+                            ${questions.map(q => `
+                                <li class="flex items-start">
+                                    <span class="inline-block w-6 h-6 rounded-full ${q.answer === 'yes' ? 'bg-pink-500' : 'bg-purple-500'} mr-2 mt-1"></span>
+                                    <span class="text-purple-900">${q.text} - <span class="font-medium ${q.answer === 'yes' ? 'text-pink-600' : 'text-purple-600'}">${q.answer === 'yes' ? 'Sim' : 'Não'}</span></span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                `;
+                
+                quizContainer.classList.add('hidden');
+                resultContainer.classList.remove('hidden');
+            }
+
+            // Botão para reiniciar
+            restartBtn.addEventListener('click', function() {
+                questions.forEach(q => {
+                    q.answered = false;
+                    q.answer = null;
+                });
+                resultContainer.classList.add('hidden');
+                quizContainer.classList.remove('hidden');
+                renderQuestions();
+            });
+
+            // Inicializar
+            renderQuestions();
+        });
+    </script>
+</body>
+</html>
